@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#176b38">
+
+    <title>PLATANITOS | Sistema de Gestión</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section id="loginView" class="login">
+
+        <div class="login-visual">
+            <div class="brand-copy">
+                <h1>PLATANITOS</h1>
+                <p>Sistema de Gestión Empresarial</p>
+            </div>
+        </div>
+
+        <div class="login-panel">
+
+            <form id="loginForm" class="login-card">
+
+                <span class="eyebrow">Acceso seguro</span>
+
+                <h2>Bienvenido</h2>
+
+                <p>
+                    Ingresa con tus credenciales de colaborador
+                    para continuar.
+                </p>
+
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="username"
+                        placeholder="nombre@empresa.com"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">Contraseña</label>
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div id="loginError"
+                     class="error"
+                     role="alert"></div>
+
+                <button class="primary" type="submit">
+                    Ingresar al sistema
+                </button>
+
+                <p class="hint">
+                    El acceso está habilitado para empleados
+                    activos registrados en el sistema.
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- SISTEMA PRINCIPAL -->
+
+    <section id="appView" class="app hidden">
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="side-brand">
+                <b>PLATANITOS</b>
+                <small>GESTIÓN EMPRESARIAL</small>
+            </div>
+
+            <div class="nav-label">
+                MENÚ PRINCIPAL
+            </div>
+
+            <nav class="nav">
+
+                <button type="button"
+                        class="active"
+                        data-page="dashboard">
+                    <span class="ico">⌂</span>
+                    Inicio / Dashboard
+                </button>
+
+                <button type="button" data-page="inventario">
+                    <span class="ico">▦</span>
+                    Inventario / Productos
+                </button>
+
+                <button type="button" data-page="ventas">
+                    <span class="ico">＄</span>
+                    Ventas / Punto de venta
+                </button>
+                <button data-page="compras">
+    <span class="ico">🛒</span>
+    Compras / Proveedores
+</button>
+
+<button data-page="movimientos">
+    <span class="ico">⇄</span>
+    Movimientos de inventario
+</button>
+
+                <button type="button" data-page="clientes">
+                    <span class="ico">♙</span>
+                    Clientes
+                </button>
+
+                <button type="button" data-page="empleados">
+                    <span class="ico">♧</span>
+                    Usuarios y seguridad
+                </button>
+
+            </nav>
+
+            <div class="side-bottom">
+                Sistema PLATANITOS SAC
+                <br>
+                <span id="sideUser">Sesión activa</span>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+
+                    <button type="button"
+                            class="mobile-menu"
+                            id="mobileMenu"
+                            aria-label="Abrir menú">
+                        ☰
+                    </button>
+
+                    <span class="crumb">
+                        PLATANITOS /
+                        <span id="crumb">Dashboard</span>
+                    </span>
+
+                </div>
+
+                <div class="user-chip">
+
+                    <div class="avatar" id="avatar">P</div>
+
+                    <span id="userName">Usuario</span>
+
+                    <button type="button"
+                            class="btn"
+                            id="passwordBtn">
+                        Cambiar clave
+                    </button>
+
+                    <button type="button"
+                            class="btn"
+                            id="logoutBtn">
+                        Salir
+                    </button>
+
+                </div>
+
+            </header>
+
+            <div class="content" id="content"></div>
+
+        </main>
+
+    </section>
+
+    <div id="modalRoot"></div>
+
+    <div id="toastRoot" role="status" aria-live="polite"></div>
+
+</body>
+</html>
